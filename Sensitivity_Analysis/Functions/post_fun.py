@@ -69,7 +69,7 @@ def get_spray_vals(str_case_id: str, base_dir: Path, plane_x: float, d_case: dic
 
     SMD_mean, SMD_t, SMD_lag_t, SMD_vof_t = calculate_SMD(df_lag=df_lag, df_vof=df_vof)
 
-    phi_seg = 2*np.pi / d_case["des_N_o"]
+    phi_seg = 2*np.pi / d_case["geo_N_o"]
     N_seg = np.floor(np.pi/2 / phi_seg)
     rev_angle = N_seg * phi_seg
     std_final_v_rel, final_v_rel, bin_widths = calculate_uniformity(df_lag=df_lag, df_vof=df_vof, N_bins=N_bins, rev_angle=rev_angle)
