@@ -46,10 +46,11 @@ img_norm = np.clip(clean / (p99 + 1e-6), 0, 1).astype(np.float32)
 fig, ax = plt.subplots()
 plt.title("Green Channel Pre-Processed")
 im = ax.imshow(img_norm)
+plt.tight_layout()
 plt.minorticks_on()
 plt.grid(which="major", color="#48728B", linestyle="-", alpha=0.7)
 plt.grid(which="minor", color="#48728B", linestyle=":", alpha=0.5)
-plt.show()
+# plt.savefig("plots/pre5.png",dpi=300,bbox_inches='tight')
 
 #%% DL blob segmentation
 
@@ -95,7 +96,7 @@ binary_mask = np.where(masks > 0, 255.0, np.nan)
 cyan_cmap = ListedColormap(["cyan"])
 
 fig, ax = plt.subplots()
-ax.set_title("Cellpose-SAM (DL)")
+# ax.set_title("Cellpose-SAM (DL)")
 ax.imshow(img_orig, zorder=1)
 ax.imshow(binary_mask, cmap=cyan_cmap, zorder=3)
 for d, c in zip(diameters, centers):

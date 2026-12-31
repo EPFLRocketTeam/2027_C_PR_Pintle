@@ -122,7 +122,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import r2_score, root_mean_squared_error
 from sklearn.svm import SVR
 
-target = "SMD_mean"
+target = "uniformity_std"
 log_toggle = False
 
 if target == "SMD_mean":
@@ -138,10 +138,10 @@ if log_toggle:
 else:
     y = df_y[target].to_numpy() * scale
 
-# pipe = make_pipeline(
-#     StandardScaler(),
-#     RandomForestRegressor(n_estimators=1000, max_depth=None),
-# )
+pipe = make_pipeline(
+    StandardScaler(),
+    RandomForestRegressor(n_estimators=1000, max_depth=None),
+)
 
 # kernel = ConstantKernel() * Matern(length_scale=1.0, nu=0.5) + WhiteKernel(noise_level=0.001)
 # # kernel = (ConstantKernel(1.0, (1e-3, 1e3)) 
@@ -153,16 +153,19 @@ else:
 #     GaussianProcessRegressor(kernel=kernel, normalize_y=True, n_restarts_optimizer=20)
 # )
 
-pipe = make_pipeline(
-    StandardScaler(),
-    SVR(kernel='rbf', C=50, gamma=0.1) #  C=2, gamma=0.15
-)   
+# pipe = make_pipeline(
+#     StandardScaler(),
+#     # SVR(kernel='rbf', C=30, gamma='auto') #  C=2, gamma=0.15
+#     SVR(kernel='rbf', C=100, gamma=1e-4)
+# )   
 
 y_loo = cross_val_predict(pipe, X, y, cv=LeaveOneOut(), n_jobs=-1,verbose=False)
 
 r2_loo = r2_score(y, y_loo)
+rms_loo = root_mean_squared_error(y, y_loo)
 
 print(f"LOO R^2 ({target}):  {r2_loo:.3f}")
+print(f"LOO RMS ({target}):  {rms_loo:.3f}")
 
 plt.figure()
 line = np.linspace(min(np.concat((y,y_loo))), max(np.concat((y,y_loo))), 2)
@@ -171,8 +174,11 @@ plt.scatter(y,y_loo,s=25, zorder=3)
 plt.minorticks_on()
 plt.grid(which="major", color="#dbdada", linestyle="-", alpha=0.7)
 plt.grid(which="minor", color="#dbdada", linestyle=":", alpha=0.5)
-plt.xlabel("Ground Truth")
-plt.ylabel("Prediction")
+plt.xlabel(r"Ground Truth (-)", fontsize=16)
+plt.ylabel(r"Prediction (-)", fontsize=16)
+plt.tick_params(axis="both", which="major", labelsize=14)
+plt.tight_layout()
+plt.savefig(f'img/2model_perf_{target}.png', dpi=300, bbox_inches='tight')
 
 #%% Length Scale Analysis
 

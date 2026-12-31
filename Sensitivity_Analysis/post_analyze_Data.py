@@ -143,6 +143,7 @@ target = "SMD_mean"
 scale = 1e6 if target == "SMD_mean" else 1.0
 
 model = GaussianProcessRegressor(kernel=kernel, normalize_y=True, n_restarts_optimizer=20)
+# model = SVR(kernel='rbf', C=150, gamma='auto')
 model.fit(df_x_norm[cols].to_numpy(), df_y[target].to_numpy() * scale)
 
 X_eval = df_x_norm[cols].to_numpy()
@@ -344,3 +345,70 @@ with open("solidworks_equations.txt", "w", encoding="utf-8") as f:
             f.write(f'"{key}" = {np.degrees(d_dim[key])}\n')
         else:
             f.write(f'"{key}" = {d_dim[key]}{dim_units[key]}\n')
+
+
+#%% LOO Cross Validation
+
+from sklearn.model_selection import LeaveOneOut, cross_val_predict
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import r2_score, root_mean_squared_error
+from sklearn.svm import SVR
+
+target = "uniformity_std"
+log_toggle = False
+
+if target == "SMD_mean":
+    scale = 1e6
+elif target == "ox_dp":
+    scale = 1e-5
+else:
+    scale = 1.0
+
+X = df_x[cols].to_numpy()
+if log_toggle:
+    y = np.log(df_y[target].to_numpy())
+else:
+    y = df_y[target].to_numpy() * scale
+
+# pipe = make_pipeline(
+#     StandardScaler(),
+#     RandomForestRegressor(n_estimators=1000, max_depth=None),
+# )
+
+kernel = ConstantKernel() * Matern(length_scale=1.0, nu=0.5) + WhiteKernel(noise_level=0.001)
+# kernel = (ConstantKernel(1.0, (1e-3, 1e3)) 
+#           * Matern(length_scale=np.ones(n_features), nu=1.5, length_scale_bounds=(1e-5, 1e5)) 
+#           + WhiteKernel(noise_level=0.1, noise_level_bounds=(1e-5, 1e5)))
+
+pipe = make_pipeline(
+    StandardScaler(),
+    GaussianProcessRegressor(kernel=kernel, normalize_y=True, n_restarts_optimizer=20)
+)
+
+# pipe = make_pipeline(
+#     StandardScaler(),
+#     SVR(kernel='rbf', C=150, gamma='auto') #  SMD: C 150, g 'auto', ox_dp C 1, g 'auto', spray: C 100 g 'auto'
+# )
+
+y_loo = cross_val_predict(pipe, X, y, cv=LeaveOneOut(), n_jobs=-1,verbose=False)
+
+r2_loo = r2_score(y, y_loo)
+rms_loo = root_mean_squared_error(y, y_loo)
+
+print(f"LOO R^2 ({target}):  {r2_loo:.3f}")
+print(f"LOO RMS ({target}):  {rms_loo:.3f}")
+
+plt.figure()
+line = np.linspace(min(np.concat((y,y_loo))), max(np.concat((y,y_loo))), 2)
+plt.plot(line, line, color='black', linestyle='--', lw=0.7)
+plt.scatter(y,y_loo,s=25, zorder=3)
+plt.minorticks_on()
+plt.grid(which="major", color="#dbdada", linestyle="-", alpha=0.7)
+plt.grid(which="minor", color="#dbdada", linestyle=":", alpha=0.5)
+plt.xlabel(r"Ground Truth (-)", fontsize=16)
+plt.ylabel(r"Prediction (-)", fontsize=16)
+plt.tick_params(axis="both", which="major", labelsize=14)
+plt.tight_layout()
+plt.savefig(f'img/model_perf_{target}.png', dpi=300, bbox_inches='tight')

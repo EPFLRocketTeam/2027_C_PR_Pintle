@@ -516,6 +516,7 @@ def build_pintle_flat_bottom_stl(
 
     # Bottom Row Orifice Geometery_______________________________________________________
     # Located on above x-axis, starting at midpoint of bottom arc on the exterior surface
+    l_b = l_b if l_b / w_b > 1.01 else 1.01 * w_b 
     dy14 = r_o - pt2[1]
     pt14 = (pt2[0] + dy14 * np.tan(a_o), r_o, 0)
 
