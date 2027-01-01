@@ -2,13 +2,18 @@
 
 Source code for the Fall 2026 endeavor to tame pintle injector design using data-driven methods (Project Weisshorn, B4 LOx/ethanol engine, EPFL Rocket Team — EE-589).
 
+The report is available here: [2027_C_PR_Pintle_Report](<PASTE_LINK_HERE>)
+
+<sub>Note that currently the code is a bit of a mess and contains still a lot of things that I tried and that didn't work out as I had hoped. I think the most important file is Manual_Design.py. If you have any questions please do not hesitate to contact me!</sub>
+
 ## Overview
 
 This repository contains the automated workflow used to explore and design a double-row staggered-orifice pintle injector:
 
-- **Parametric CAD generation** using the headless SALOME Python API
+- **Manual design script** probably the most useful script here, is setup for the design of the pintle of B4
+- **Parametric CAD generation** using the headless SALOME Python API -> you will have to download and set it up!
 - **Automated HPC-scale CFD pipeline** built around the OpenFOAM solver `atomizationFoam` (hybrid VOF-to-Lagrangian)
-- **Surrogate modeling and sensitivity analysis** (Spearman rank correlation, SVR, GPR, Random Forest)
+- **Surrogate modeling and sensitivity analysis** (Spearman rank correlation, SVR, GPR, Random Forest and a whole bunch of other stuff which is not really justified with the quality of the surrogate models)
 - **Cold-flow experimental image processing** using Cellpose-SAM (`cpsam_v2`)
 
 ## Repository Layout
