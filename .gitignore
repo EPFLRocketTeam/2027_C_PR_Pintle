@@ -23,7 +23,6 @@ triSurface/
 
 # Logs & System Files
 log.*
-*.foam
 .vscode/
 .DS_Store
 *.out

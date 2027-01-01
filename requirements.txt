@@ -1,44 +1,175 @@
 aioshutil==1.6
 alembic==1.19.2
+annotated-types==0.8.0
+Assimulo @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/BUILD/assimulo
+asttokens==3.0.2
 attrs==26.1.0
+blinker==1.9.0
+c3po @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/BUILD/C3PO
+cellpose==4.2.1.1
 certifi==2026.7.22
 charset-normalizer==3.5.1
+click==8.5.1
+cloudpickle==3.1.2
 colorlog==6.12.0
+comm==0.2.3
 contourpy==1.3.3
+CoolProp==8.0.0
+cuda-bindings==13.5.1
+cuda-pathfinder==1.10.0
+cuda-toolkit==13.2.2
 cycler==0.12.1
 cyclopts==4.25.2
+Cython==3.3.0
+dash==4.5.0
+dash-bootstrap-components==2.0.4
+debugpy==1.8.21
+decorator==5.3.1
 docstring_parser==0.18.0
+executing==2.2.1
+fastremap==1.21.0
+filelock==4.6.1
+fill_voids==2.1.2
+Flask==3.1.3
 foamlib==1.8.1
 fonttools==4.64.0
-gmsh==4.15.2
+formulaic==1.2.2
+fsspec==2026.9.0
+gmsh==4.14.1.dev1
 greenlet==3.5.5
+h5py @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/BUILD/h5py
 idna==3.19
+imagecodecs==2026.11.11
+ImageIO==2.38.2
+importlib_metadata==10.2.0
+interface_meta==2.0.1
+ipykernel==7.3.0
+ipympl==0.10.0
+ipython==9.17.1
+ipython_pygments_lexers==1.1.1
+ipywidgets==8.1.9
+isort==9.0.2
+iterative_stats @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/BUILD/BasicIterativeStatistics
+itsdangerous==2.2.0
+janus==2.0.0
+jedi==0.20.0
+Jinja2==3.1.6
+joblib==1.6.0
+jupyter_client==8.10.0
+jupyter_core==5.9.1
+jupyterlab_widgets==3.0.17
 kiwisolver==1.5.1
+lazy-importer==0.1.0
+lazy-loader==0.6
 Mako==1.4.1
 markdown-it-py==4.2.0
 MarkupSafe==3.0.3
 matplotlib==3.11.1
+matplotlib-inline==0.2.2
 mdurl==0.1.2
+meshio @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/SOURCES/meshio/meshio-5.3.5-py3-none-any.whl#sha256=0736c6e34ecc768f62f2cde5d8233a3529512a9399b25c68ea2ca0d5900cdc10
+mpmath==1.3.0
 multicollections==1.1.7
+mypy_extensions==1.2.0
+narwhals==2.26.0
+natsort==8.4.0
+nest-asyncio==1.6.0
+nest-asyncio2==1.7.2
+networkx==3.7
+nose-py3 @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/BUILD/nose-py3
 numpy==2.5.3
+nvidia-cublas==13.4.1.3
+nvidia-cuda-cccl==13.3.5.0.6
+nvidia-cuda-cupti==13.2.86
+nvidia-cuda-nvrtc==13.2.86
+nvidia-cuda-runtime==13.2.86
+nvidia-cudnn-cu13==9.26.0.51
+nvidia-cufft==12.2.0.57
+nvidia-cufile==1.17.1.22
+nvidia-cusolver==12.2.0.11
+nvidia-cusparse==12.7.10.12
+nvidia-cusparselt-cu13==0.8.1
+nvidia-nccl-cu13==2.30.7
+nvidia-nvjitlink==13.5.79
+nvidia-nvshmem-cu13==3.7.2
+nvidia-nvtx==13.2.86
+opencv-python-headless==5.1.0.95
+openturns==1.25.1
 optuna==5.0.0
+otfftw==0.17
+otfmi @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/BUILD/OT/otfmi
+otmixmod==0.19
+otmorris==0.18
+otpod @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/BUILD/OT/otpod
+otrobopt==0.16
+otsvm==0.16
+otwrapy @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/BUILD/OT/otwrapy
 packaging==26.3
+pandas==3.0.5
+parso==0.8.7
+patsy==1.0.3
+petsc4py==3.20.5
+pexpect==4.9.0
 pillow==12.3.0
 platformdirs==4.11.8
+plotly==7.1.0
+poetry @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/SOURCES/poetry/poetry-1.8.3-py3-none-any.whl#sha256=88191c69b08d06f9db671b793d68f40048e8904c0718404b63dcc2b5aec62d13
+poetry-core @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/BUILD/poetry_core
 pooch==1.9.0
+prompt_toolkit==3.0.53
+psutil==7.2.2
+ptyprocess==0.7.0
+pure_eval==0.2.3
+pyarrow==26.0.1
+pydantic==2.14.3
+pydantic_core==2.50.4
+PyFMI @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/BUILD/PyFMI
 Pygments==2.21.0
 pyparsing==3.3.2
 python-dateutil==2.9.0.post0
+pythonfmu @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/BUILD/pythonfmu
+PythonQwt @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/SOURCES/pyqwt
 pyvista==0.49.0
 pyvista-validation==0.2.2
 PyYAML==6.0.3
+pyzmq==27.2.0
+QtPy @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/SOURCES/qtpy
 requests==2.34.2
+retrying==1.4.2
 rich==15.0.0
 rich-rst==2.1.0
+roifile==2026.11.6
+salome-pybatch @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/SOURCES/pybatch
+scikit-image==0.26.0
+scikit-learn==1.9.1
+scipy==1.18.1
 scooby==0.11.2
+seaborn==0.13.2
+segment-anything==1.0
+setuptools==84.2.1
+shap==0.54.1
 six==1.17.0
+slepc4py==3.20.1
+slicer==0.0.8
 SQLAlchemy==2.0.52
+stack-data==0.6.3
+statsmodels==0.15.0
+sympy==1.14.0
+threadpoolctl==3.7.0
+tifffile==2026.12.12
+torch==2.15.0
+torchvision==0.29.2
+tornado==6.5.8
 tqdm==4.70.0
+traitlets==5.16.1
+triton==3.9.0
+typing-inspection==0.4.5
 typing_extensions==4.16.0
 urllib3==2.7.0
 vtk==9.7.0
+wcwidth==0.8.3
+Werkzeug==3.1.9
+widgetsnbextension==4.0.16
+wrapt==2.5.0
+YACSGEN @ file:///volatile/projet/salome/jenkins/workspace/SALOMEBuilder/SALOME-9.16.0-native-UB24.04/SOURCES/YACSGEN
+zipp==4.1.2
