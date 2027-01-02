@@ -2,9 +2,9 @@
 
 Source code for the Fall 2026 endeavor to tame pintle injector design using data-driven methods (Project Weisshorn, B4 LOx/ethanol engine, EPFL Rocket Team — EE-589).
 
-The report is available here: [2027_C_PR_Pintle_Report](<PASTE_LINK_HERE>)
+The report is available here: [2027_C_PR_Pintle_Report](https://drive.google.com/drive/folders/1EHiZoy6MxPbdCG6Vw9ZgrwbhYMiKNAD9?usp=sharing)
 
-<sub>Note that currently the code is a bit of a mess and contains still a lot of things that I tried and that didn't work out as I had hoped. I think the most important file is Manual_Design.py. If you have any questions please do not hesitate to contact me!</sub>
+<sub>Note that currently the code is a bit of a mess (it is also not planned to clean this up due to to time constraints :( ) and contains still a lot of things that I tried and that didn't work out as I had hoped. I think the most important file is Manual_Design.py. If you have any questions please do not hesitate to contact me!</sub>
 
 ## Overview
 
@@ -15,6 +15,7 @@ This repository contains the automated workflow used to explore and design a dou
 - **Automated HPC-scale CFD pipeline** built around the OpenFOAM solver `atomizationFoam` (hybrid VOF-to-Lagrangian)
 - **Surrogate modeling and sensitivity analysis** (Spearman rank correlation, SVR, GPR, Random Forest and a whole bunch of other stuff which is not really justified with the quality of the surrogate models)
 - **Cold-flow experimental image processing** using Cellpose-SAM (`cpsam_v2`)
+- **OpenFOAM_Testing** maybe skip this directory - it just contains tests that are absolutely no longer up to date and is even messier than the rest.
 
 ## Repository Layout
 
@@ -51,7 +52,7 @@ To reproduce Study 2 (and avoid duplicate Lagrangian droplet spawning), apply th
 
 ## Data Availability
 
-- **Raw experimental spray images (~3 GB):** Too large to store directly in Git. Available here: [Raw Image Dataset](<PASTE_LINK_HERE>)
+- **Raw experimental spray images (~3 GB):** Too large to store directly in Git. Available here: [Raw Image Dataset](https://drive.google.com/drive/folders/1EHiZoy6MxPbdCG6Vw9ZgrwbhYMiKNAD9?usp=sharing)
 - **Full CFD simulation data:** Stored on the `/work/rocket-team/` filesystem on the EPFL SCITAS high-performance computing clusters (internal access required).
 
 ## Author

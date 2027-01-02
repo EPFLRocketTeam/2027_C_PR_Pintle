@@ -183,6 +183,27 @@ print(f"    dp_o_pred : {dpo_pred[0]:.3f} bar")
 print(f"    ang_pred  : {ang_pred[0]:.2f} deg")
 print(f"    smd_pred  : {smd_pred[0]:.2f} μm")
 
+#%% Tolerance check
+
+t_h =  0.01 * 1e-3
+t_l = -0.01 * 1e-3
+
+A_o_r_h = N_o * (((d_dim['w_b'] + t_h)*(d_dim['l_b'] - d_dim['w_b']) + np.pi/4 * (d_dim['w_b'] + t_h)**2) + 
+                 ((d_dim['w_t'] + t_h)*(d_dim['l_t'] - d_dim['w_t']) + np.pi/4 * (d_dim['w_t'] + t_h)**2))
+A_o_r_l = N_o * (((d_dim['w_b'] + t_l)*(d_dim['l_b'] - d_dim['w_b']) + np.pi/4 * (d_dim['w_b'] + t_l)**2) + 
+                 ((d_dim['w_t'] + t_l)*(d_dim['l_t'] - d_dim['w_t']) + np.pi/4 * (d_dim['w_t'] + t_l)**2))
+
+dpo_r_h = mdo**2 / (2 * roo * Cdo**2 * A_o_r_h**2)
+dpo_r_l = mdo**2 / (2 * roo * Cdo**2 * A_o_r_l**2)
+
+sign = lambda v: "+" if v >= 0 else "-"
+print(f"\nTolerance Assesment for {sign(t_h)}{abs(t_h)*1e3:.2g}/{sign(t_l)}{abs(t_l)*1e3:.2g} mm")
+print(f"    A_o_r_h  : {A_o_r_h * 1e6:.3f} mm²")
+print(f"    A_o_r_f  : {A_o_r_l * 1e6:.3f} mm²")
+print(f"    dp_o_h   : {dpo_r_h / 1e5:.3f} bar")
+print(f"    dp_o_ana : {dpo_r / 1e5:.3f} bar (target: {dpo/1e5:.3f} bar)")
+print(f"    dp_o_l   : {dpo_r_l / 1e5:.3f} bar")
+
 #%% Export csv summary
 
 if CSV_EXP:
